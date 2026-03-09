@@ -10,4 +10,6 @@ export const {
   signUp,
   useSession,
   sendVerificationEmail,
+  resetPassword,
+  forgotPassword,
 } = authClient;

@@ -7,13 +7,12 @@ import { Loader2, CheckCircle, AlertCircle, Mail } from "lucide-react";
 import { signIn, sendVerificationEmail } from "@/lib/auth-client";
 import { loginSchema, LoginInput } from "@/lib/validation/authSchema";
 
-// No useEffect redirect needed — GuestGuard layout handles it server-side
-
 export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const justRegistered = searchParams.get("registered") === "true";
   const emailVerified = searchParams.get("verified") === "true";
+  const passwordReset = searchParams.get("reset") === "true"; // ← new
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -108,9 +107,15 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-              Password
-            </label>
+            {/* ↓ label row: "Password" on the left, "Forgot password?" on the right */}
+            <div className="flex items-center justify-between mb-1">
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+                Password
+              </label>
+              <Link href="/forgot-password" className="text-xs text-blue-600 hover:underline">
+                Forgot password?
+              </Link>
+            </div>
             <input
               id="password"
               type="password"
@@ -136,6 +141,14 @@ export default function LoginPage() {
             <div className="flex items-center gap-2 bg-green-50 border border-green-200 text-green-700 text-sm rounded-lg px-4 py-3">
               <CheckCircle className="w-4 h-4 shrink-0 text-green-600" />
               Email verified! You can now sign in.
+            </div>
+          )}
+
+          {/* ↓ new: shown after a successful password reset */}
+          {passwordReset && (
+            <div className="flex items-center gap-2 bg-green-50 border border-green-200 text-green-700 text-sm rounded-lg px-4 py-3">
+              <CheckCircle className="w-4 h-4 shrink-0 text-green-600" />
+              Password reset! You can now sign in with your new password.
             </div>
           )}
 
